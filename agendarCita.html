@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="agendarCita.css" />
+  <title>Agendar Cita</title>
+</head>
+<body>
+  <h2>Agendar Nueva Cita</h2>
+  <form id="formCita">
+    <input type="text" name="nombre" placeholder="Nombre del paciente" required />
+    <input type="text" name="apellido" placeholder="Apellido del paciente" required />
+    <input type="date" name="fecha" required />
+    <input type="time" name="hora" required />
+    <input type="text" name="motivo" placeholder="Motivo" required />
+    <input type="text" name="telefono" placeholder="Teléfono" />
+    <input type="text" name="direccion" placeholder="Dirección" />
+    <input type="date" name="fecha_nacimiento" placeholder="Fecha de nacimiento" />
+    <button type="submit">Agendar Cita</button>
+  </form>
+
+  <div id="mensaje"></div>
+
+<script>
+  document.getElementById('formCita').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData.entries());
+
+    try {
+      const respuesta = await fetch('/api/agendar-cita', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+
+      const resultado = await respuesta.json();
+
+      if (respuesta.ok) {
+        // Redirigir al calendario si la cita fue agendada correctamente
+        window.location.href = '/calendario.html';
+      } else {
+        document.getElementById('mensaje').textContent = resultado.error || 'Error al agendar la cita.';
+      }
+    } catch (error) {
+      console.error('Error al enviar la solicitud:', error);
+      document.getElementById('mensaje').textContent = 'Error al conectar con el servidor.';
+    }
+  });
+</script>
+
+</body>
+</html>

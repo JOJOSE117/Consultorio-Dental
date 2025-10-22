@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ficha Médica del Paciente</title>
+    <link rel="stylesheet" href="ficha.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Ficha Médica del Paciente</h2>
+        <form action="/api/ficha" method="POST">
+            <div class="field-group">
+                <div class="field">
+                    <label>Nombre</label>
+                    <input type="text" name="nombre" required>
+                </div>
+                <div class="field">
+                    <label>Alias</label>
+                    <input type="text" name="alias">
+                </div>
+                <div class="field">
+                    <label>Sexo</label>
+                    <select name="sexo" required>
+                        <option value="">Seleccionar</option>
+                        <option value="Masculino">Masculino</option>
+                        <option value="Femenino">Femenino</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Fecha de nacimiento</label>
+                    <input type="date" name="fecha_nacimiento" required>
+                </div>
+                <div class="field">
+                    <label>Edad</label>
+                    <input type="number" name="edad">
+                </div>
+                <div class="field">
+                    <label>Grupo Sanguíneo</label>
+                    <input type="text" name="grupo_sanguineo">
+                </div>
+                <div class="field">
+                    <label>Teléfono</label>
+                    <input type="text" name="telefono">
+                </div>
+                <div class="field">
+                    <label>Celular</label>
+                    <input type="text" name="celular">
+                </div>
+                <div class="field">
+                    <label>Email</label>
+                    <input type="email" name="email">
+                </div>
+                <div class="field">
+                    <label>Referido por</label>
+                    <input type="text" name="referido_por">
+                </div>
+                <div class="field">
+                    <label>Religión</label>
+                    <input type="text" name="religion">
+                </div>
+                <div class="field">
+                    <label>Ocupación</label>
+                    <input type="text" name="ocupacion">
+                </div>
+                <div class="field full-width">
+                    <label>Observaciones</label>
+                    <textarea name="observaciones" rows="3"></textarea>
+                </div>
+                <div class="field">
+                    <label>Contacto Emergencia 1 - Nombre</label>
+                    <input type="text" name="contacto_emergencia1_nombre">
+                </div>
+                <div class="field">
+                    <label>Teléfono</label>
+                    <input type="text" name="contacto_emergencia1_tel">
+                </div>
+                <div class="field">
+                    <label>Email</label>
+                    <input type="email" name="contacto_emergencia1_email">
+                </div>
+                <div class="field">
+                    <label>Contacto Emergencia 2 - Nombre</label>
+                    <input type="text" name="contacto_emergencia2_nombre">
+                </div>
+                <div class="field">
+                    <label>Teléfono</label>
+                    <input type="text" name="contacto_emergencia2_tel">
+                </div>
+                <div class="field">
+                    <label>Email</label>
+                    <input type="email" name="contacto_emergencia2_email">
+                </div>
+                <div class="field full-width">
+                    <label>Domicilio</label>
+                    <input type="text" name="domicilio">
+                </div>
+                <div class="field">
+                    <label>Lugar de Nacimiento</label>
+                    <input type="text" name="lugar_nacimiento">
+                </div>
+                <div class="field">
+                    <label>Nacionalidad</label>
+                    <input type="text" name="nacionalidad">
+                </div>
+                <div class="field">
+                    <label>Nombre Fiscal</label>
+                    <input type="text" name="datos_fiscales_nombre">
+                </div>
+                <div class="field">
+                    <label>Régimen Fiscal</label>
+                    <input type="text" name="regimen_fiscal">
+                </div>
+                <div class="field">
+                    <label>RFC</label>
+                    <input type="text" name="rfc">
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Guardar Ficha</button>
+        </form>
+    </div>
+</body>
+</html>
